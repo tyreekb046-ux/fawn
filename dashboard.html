@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Your Dashboard — Fawn</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Inter:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = { theme: { extend: {
+    colors: { ivory:'#fbf7f2', cream:'#f4ede2', forest:'#1f3b2e', forest2:'#2d4f3e', sage:'#a8bfa5', sageDk:'#7d9a7a', coral:'#d89a8a', blush:'#e8c9bf', muted:'#6b7a6b' },
+    fontFamily: { serif:['Fraunces','serif'], sans:['Inter','sans-serif'], mono:['IBM Plex Mono','monospace'] },
+  } } };
+</script>
+<style>
+  html, body { margin:0; padding:0; background:#fbf7f2; color:#1f3b2e; font-family:'Inter', sans-serif; -webkit-font-smoothing:antialiased; }
+  .font-display { font-family:'Fraunces',serif; font-variation-settings:"opsz" 144,"SOFT" 50; letter-spacing:-0.02em; }
+  .font-display-tight { font-family:'Fraunces',serif; font-variation-settings:"opsz" 144,"SOFT" 30; letter-spacing:-0.035em; }
+  .label { font-family:'IBM Plex Mono',monospace; font-size:11px; text-transform:uppercase; letter-spacing:0.18em; }
+  .card-solid { background:#fefbf6; border:1px solid rgba(31,59,46,0.08); border-radius:22px; }
+  .card { background:rgba(255,255,255,0.55); border:1px solid rgba(31,59,46,0.08); border-radius:22px; backdrop-filter:blur(6px); }
+  .btn-primary { background:#1f3b2e; color:#fbf7f2; padding:10px 18px; border-radius:999px; font-weight:500; font-size:13.5px; display:inline-flex; align-items:center; gap:8px; transition:transform 200ms, background 200ms; }
+  .btn-primary:hover { background:#2d4f3e; transform:translateY(-1px); color:#fbf7f2; }
+  .btn-ghost { border:1px solid rgba(31,59,46,0.2); color:#1f3b2e; padding:9px 16px; border-radius:999px; font-weight:500; font-size:13.5px; display:inline-flex; align-items:center; gap:8px; transition:background 200ms; }
+  .btn-ghost:hover { background:rgba(31,59,46,0.06); color:#1f3b2e; }
+
+  .stat-icon { width:44px; height:44px; background:rgba(168,191,165,0.25); color:#1f3b2e; border-radius:12px; display:inline-flex; align-items:center; justify-content:center; font-size:20px; margin-bottom:14px; }
+  .stat-icon.coral { background:rgba(216,154,138,0.22); color:#d89a8a; }
+  .stat-icon.blush { background:rgba(232,201,191,0.45); color:#b56843; }
+  .stat-label { font-size:12px; color:#6b7a6b; font-weight:500; margin-bottom:6px; font-family:'IBM Plex Mono',monospace; text-transform:uppercase; letter-spacing:0.1em; }
+  .stat-value { font-family:'Fraunces',serif; font-variation-settings:"opsz" 144; font-size:44px; font-weight:500; color:#1f3b2e; line-height:1; letter-spacing:-0.02em; margin-bottom:8px; }
+  .stat-meta { font-size:13px; color:#6b7a6b; line-height:1.5; }
+
+  .insight { background:linear-gradient(135deg, rgba(168,191,165,0.2) 0%, rgba(244,237,226,0.5) 100%); border:1px solid rgba(168,191,165,0.3); border-left:3px solid #1f3b2e; border-radius:14px; padding:16px 20px; margin-bottom:10px; }
+  .insight.warn { background:linear-gradient(135deg, rgba(216,154,138,0.18) 0%, rgba(244,237,226,0.5) 100%); border-left-color:#d89a8a; }
+  .insight-label { font-family:'IBM Plex Mono',monospace; font-size:10px; color:#1f3b2e; font-weight:600; letter-spacing:0.15em; text-transform:uppercase; margin-bottom:6px; opacity:0.7; }
+  .insight-text { color:#1f3b2e; font-size:15px; line-height:1.55; }
+
+  .bar-chart { display:flex; align-items:flex-end; gap:6px; height:140px; padding:20px 0 8px; border-bottom:1px solid rgba(31,59,46,0.08); }
+  .bar { flex:1; background:linear-gradient(180deg, #eab3a2 0%, #d89a8a 55%, #7d9a7a 100%); border-radius:6px 6px 0 0; min-height:4px; transition:opacity 200ms; }
+  .bar:hover { opacity:0.82; }
+  .bar-mood { background:linear-gradient(180deg, #e8c9bf 0%, #d89a8a 55%, #1f3b2e 100%); }
+  .chart-x-axis { display:flex; gap:6px; margin-top:8px; font-size:10px; color:#6b7a6b; font-family:'IBM Plex Mono',monospace; letter-spacing:0.08em; }
+  .chart-x-axis span { flex:1; text-align:center; }
+
+  .lesson-card { background:#fefbf6; border:1px solid rgba(31,59,46,0.08); border-radius:22px; padding:0; overflow:hidden; }
+  .lesson-head { padding:26px 30px 20px; background:linear-gradient(135deg, #1f3b2e 0%, #2d4f3e 100%); color:#fbf7f2; position:relative; overflow:hidden; }
+  .lesson-head::after { content:''; position:absolute; top:-40px; right:-40px; width:140px; height:140px; background:radial-gradient(circle, rgba(216,154,138,0.28) 0%, transparent 65%); }
+  .lesson-meta { font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:0.18em; text-transform:uppercase; color:#e8c9bf; margin-bottom:8px; font-weight:500; }
+  .lesson-title { font-family:'Fraunces',serif; font-size:24px; font-weight:500; line-height:1.2; letter-spacing:-0.015em; }
+  .lesson-body { padding:26px 30px 30px; font-size:15px; line-height:1.7; color:rgba(31,59,46,0.82); }
+  .lesson-body p { margin-bottom:12px; }
+  .lesson-body p:last-child { margin-bottom:0; }
+
+  table { width:100%; border-collapse:separate; border-spacing:0; background:#fefbf6; border:1px solid rgba(31,59,46,0.08); border-radius:14px; overflow:hidden; font-size:14px; }
+  th { background:rgba(244,237,226,0.6); color:#6b7a6b; padding:11px 16px; text-align:left; font-size:10px; text-transform:uppercase; letter-spacing:0.12em; font-weight:600; border-bottom:1px solid rgba(31,59,46,0.08); font-family:'IBM Plex Mono',monospace; }
+  td { padding:14px 16px; border-bottom:1px solid rgba(31,59,46,0.06); color:#1f3b2e; }
+  tr:last-child td { border-bottom:none; }
+  tr:hover td { background:rgba(251,247,242,0.6); }
+
+  .chip { display:inline-flex; align-items:center; gap:5px; padding:4px 11px; border-radius:100px; font-size:11px; font-weight:500; font-family:'IBM Plex Mono',monospace; letter-spacing:0.08em; text-transform:uppercase; }
+  .chip-coral { background:rgba(216,154,138,0.22); color:#b56843; border:1px solid rgba(216,154,138,0.3); }
+  .chip-sage { background:rgba(168,191,165,0.25); color:#1f3b2e; border:1px solid rgba(168,191,165,0.35); }
+
+  .alert { padding:16px 20px; border-radius:14px; margin-bottom:20px; font-size:14px; line-height:1.5; border:1px solid; }
+  .alert-success { background:rgba(168,191,165,0.2); color:#1f3b2e; border-color:rgba(125,154,122,0.3); }
+  .alert-danger { background:rgba(216,154,138,0.14); color:#8a3a20; border-color:rgba(216,154,138,0.35); }
+
+  @keyframes fadeUp { from{opacity:0;transform:translateY(8px);} to{opacity:1;transform:translateY(0);} }
+  .fade-up { animation:fadeUp 600ms ease both; }
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<header class="relative z-10 px-6 md:px-10 lg:px-14 pt-6 pb-2">
+  <nav class="flex items-center justify-between max-w-[1180px] mx-auto">
+    <a href="index.html" class="flex items-center gap-2">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M12 2 C 7 7, 7 14, 12 22 C 17 14, 17 7, 12 2 Z" fill="#1f3b2e"/>
+        <circle cx="12" cy="14" r="2" fill="#fbf7f2"/>
+      </svg>
+      <span class="font-display text-xl font-medium text-forest">Fawn</span>
+    </a>
+    <div class="hidden md:flex items-center gap-8 text-sm text-forest/80">
+      <a href="dashboard.html" class="hover:opacity-60 transition-opacity font-medium">Dashboard</a>
+      <a href="today.html" class="hover:opacity-60 transition-opacity">Today</a>
+      <a href="report.html" class="hover:opacity-60 transition-opacity">Cycle report</a>
+    </div>
+    <a href="today.html" class="btn-primary">Check-in →</a>
+  </nav>
+</header>
+
+<main class="max-w-[1180px] mx-auto px-6 md:px-10 lg:px-14 py-10">
+
+  <div id="welcome-alert"></div>
+
+  <div class="flex flex-wrap items-end justify-between gap-6 mb-10 fade-up">
+    <div>
+      <div class="label text-muted mb-3">— Your cycle, so far</div>
+      <h1 id="greet" class="font-display-tight text-4xl md:text-5xl text-forest leading-[1.05]">This cycle, so far.</h1>
+      <p id="member-info" class="text-forest/75 mt-2 text-[15px]"></p>
+    </div>
+    <div class="flex gap-3">
+      <a href="today.html" class="btn-primary">Today's check-in →</a>
+      <a href="report.html" class="btn-ghost">Cycle report</a>
+    </div>
+  </div>
+
+  <div class="grid md:grid-cols-3 gap-5 mb-12 fade-up">
+    <div class="card-solid p-7">
+      <div class="stat-icon">⚡</div>
+      <div class="stat-label">Streak</div>
+      <div class="stat-value" id="streak">0</div>
+      <div class="stat-meta">days checked in. You're staying with it.</div>
+    </div>
+    <div class="card-solid p-7">
+      <div class="stat-icon coral">◎</div>
+      <div class="stat-label">Current stage</div>
+      <div class="stat-value" id="stage" style="font-size:28px; line-height:1.2;">—</div>
+      <div class="stat-meta" id="stage-meta">Cycle in progress</div>
+    </div>
+    <div class="card-solid p-7">
+      <div class="stat-icon blush">♡</div>
+      <div class="stat-label">Avg mood this week</div>
+      <div class="stat-value" id="mood-avg">—</div>
+      <div class="stat-meta" id="mood-meta">out of 10</div>
+    </div>
+  </div>
+
+  <div class="card-solid p-7 md:p-8 mb-6 fade-up">
+    <div class="label text-muted mb-3">— What we're seeing</div>
+    <h2 class="font-display text-3xl text-forest leading-tight mb-6">The pattern this week.</h2>
+    <div id="insights"></div>
+  </div>
+
+  <div class="grid md:grid-cols-2 gap-5 mb-6">
+    <div class="card-solid p-7 fade-up">
+      <div class="label text-muted mb-2">— Bloating, last 14 days</div>
+      <h3 class="font-display text-2xl text-forest mb-2">How your body feels.</h3>
+      <div class="bar-chart" id="bloating-chart"></div>
+      <div class="chart-x-axis" id="bloating-xaxis"></div>
+    </div>
+    <div class="card-solid p-7 fade-up">
+      <div class="label text-muted mb-2">— Mood, last 14 days</div>
+      <h3 class="font-display text-2xl text-forest mb-2">How you've been holding up.</h3>
+      <div class="bar-chart" id="mood-chart"></div>
+      <div class="chart-x-axis" id="mood-xaxis"></div>
+    </div>
+  </div>
+
+  <div class="lesson-card mb-6 fade-up">
+    <div class="lesson-head">
+      <div class="lesson-meta" id="lesson-week">THIS WEEK · YOUR LESSON</div>
+      <div class="lesson-title" id="lesson-title">Your first week</div>
+    </div>
+    <div class="lesson-body" id="lesson-body">Loading...</div>
+  </div>
+
+  <div class="card-solid p-7 md:p-8 mb-10 fade-up">
+    <div class="flex items-center justify-between mb-6">
+      <div>
+        <div class="label text-muted mb-3">— Your log</div>
+        <h2 class="font-display text-3xl text-forest leading-tight mb-0">Recent check-ins.</h2>
+      </div>
+      <span class="chip chip-sage" id="total-checkins">0 entries</span>
+    </div>
+    <div style="overflow-x:auto;">
+      <table>
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Cycle Day</th>
+            <th>Meds</th>
+            <th>Bloating</th>
+            <th>Mood</th>
+            <th>Partner</th>
+            <th>Flags</th>
+          </tr>
+        </thead>
+        <tbody id="recent-rows"></tbody>
+      </table>
+    </div>
+  </div>
+</main>
+
+<footer class="mt-8 py-8 px-6 md:px-10 border-t border-forest/10 text-center">
+  <div class="max-w-[1180px] mx-auto flex flex-wrap items-center justify-between gap-4 label text-muted">
+    <span>© 2026 Fawn Care · Small data, over many days. That's how patterns emerge.</span>
+    <span>Not a medical device · For informational support only</span>
+  </div>
+</footer>
+
+<script src="js/db.js"></script>
+<script src="js/content.js"></script>
+<script src="js/shared.js"></script>
+<script>
+  if (DB.getCouples().length === 0) DB.seedDemoData();
+  const couple = DB.getCurrentCouple();
+  const cs = DB.getCheckins(couple.id);
+
+  const hr = new Date().getHours();
+  const greeting = hr < 12 ? 'Good morning' : hr < 17 ? 'Good afternoon' : 'Good evening';
+
+  document.getElementById('greet').innerHTML = `${greeting}, <em style="font-style:italic;font-variation-settings:'opsz' 144,'SOFT' 60;">${couple.primaryName}.</em>`;
+  document.getElementById('member-info').textContent =
+    `Week ${weekNumber(couple.joinedAt)} with Fawn · ${stageLabel(couple.stage)} · Cycle ${couple.cycleNumber || 1}`;
+
+  if (new URLSearchParams(window.location.search).get('just') === '1') {
+    document.getElementById('welcome-alert').innerHTML = `
+      <div class="alert alert-success fade-up">
+        <strong>Saved.</strong> One more point in your pattern. See you tomorrow.
+      </div>
+    `;
+  }
+
+  const latest = DB.getLatestCheckin(couple.id);
+  if (latest && latest.ohssFlags && latest.ohssFlags.length >= 2) {
+    const el = document.getElementById('welcome-alert');
+    el.innerHTML = `
+      <div class="alert alert-danger">
+        <strong>Please call your clinic today.</strong> You flagged ${latest.ohssFlags.length} OHSS warning signs in your last check-in (${latest.ohssFlags.join(', ')}). OHSS escalates quickly. When in doubt, call.
+      </div>
+    ` + el.innerHTML;
+  }
+
+  document.getElementById('streak').textContent = DB.streak(couple.id);
+  document.getElementById('stage').textContent = stageLabel(couple.stage);
+  document.getElementById('stage-meta').textContent = couple.diagnosis || 'Every cycle is different.';
+
+  const thisWeek = cs.filter(c => Date.now() - new Date(c.date) < 7 * 86400000).map(c => c.mood);
+  const moodAvg = avg(thisWeek);
+  document.getElementById('mood-avg').textContent = moodAvg ? moodAvg.toFixed(1) : '—';
+  document.getElementById('mood-meta').textContent = moodAvg >= 7 ? 'holding steady' : moodAvg >= 5 ? 'holding' : 'heavier days';
+
+  const last14 = cs.slice(-14);
+  const xAxisHtml = last14.map(c => `<span>${fmtDateShort(c.date)}</span>`).join('');
+
+  document.getElementById('bloating-chart').innerHTML = last14.map(c => `<div class="bar" style="height:${((c.bloating||0)/10)*100}%" title="Bloating ${c.bloating}"></div>`).join('') || '<p class="text-sm text-muted text-center w-full">Not enough data yet.</p>';
+  document.getElementById('bloating-xaxis').innerHTML = xAxisHtml;
+
+  document.getElementById('mood-chart').innerHTML = last14.map(c => `<div class="bar bar-mood" style="height:${(c.mood/10)*100}%" title="Mood ${c.mood}"></div>`).join('') || '<p class="text-sm text-muted text-center w-full">Not enough data yet.</p>';
+  document.getElementById('mood-xaxis').innerHTML = xAxisHtml;
+
+  const insights = [];
+  const recentBloating = last14.slice(-5).map(c => c.bloating || 0);
+  if (recentBloating.some(b => b >= 7)) {
+    insights.push({ label:'BLOATING', text:`Bloating has spiked to ${Math.max(...recentBloating)}/10 recently. Keep electrolytes up (Gatorade, coconut water) and monitor for OHSS signs.`, warn:true });
+  }
+
+  const rx = last14.filter(c => c.meds && c.meds.length > 0).length;
+  if (rx > 0) insights.push({ label:'MEDS', text:`You've logged medications on ${rx} of the last ${last14.length} days. Adherence tracker active.` });
+
+  if (couple.partnerEnabled) {
+    const supportDays = last14.filter(c => c.partnerSupport === true).length;
+    insights.push({ label:'PARTNER', text:`${couple.partnerName} showed up for you on ${supportDays} of the last ${last14.length} days. ${supportDays >= 10 ? 'Tell him you noticed.' : supportDays >= 5 ? 'Good rhythm. Keep building it.' : 'Might be worth a conversation about what support looks like this week.'}` });
+  }
+
+  if (moodAvg && moodAvg < 4 && thisWeek.length >= 4) {
+    insights.push({ label:'YOU', text:`Your mood has been heavy this week. That's the hormones and the weight of all this. Text someone today. The grocery cashier counts.` });
+  }
+
+  if (insights.length === 0) insights.push({ label:'KEEP GOING', text:`You're checking in. That's the work. Come back tomorrow.` });
+
+  document.getElementById('insights').innerHTML = insights.map(i => `
+    <div class="insight ${i.warn ? 'warn' : ''}">
+      <div class="insight-label">${i.label}</div>
+      <div class="insight-text">${i.text}</div>
+    </div>
+  `).join('');
+
+  const lesson = currentLesson(couple.joinedAt);
+  if (lesson) {
+    document.getElementById('lesson-week').textContent = `WEEK ${lesson.week} · YOUR LESSON`;
+    document.getElementById('lesson-title').textContent = lesson.title;
+    document.getElementById('lesson-body').innerHTML = lesson.body.split('\n\n').map(p => `<p>${p}</p>`).join('');
+  }
+
+  const recent = cs.slice(-10).reverse();
+  document.getElementById('total-checkins').textContent = cs.length + ' entries';
+  document.getElementById('recent-rows').innerHTML = recent.map(c => `
+    <tr>
+      <td><strong>${fmtDate(c.date)}</strong></td>
+      <td>${c.cycleDay || '—'}</td>
+      <td class="text-sm" style="color:#6b7a6b;">${(c.meds || []).join(', ') || '—'}</td>
+      <td>${c.bloating ?? '—'}/10</td>
+      <td>${c.mood}/10</td>
+      <td class="text-sm">${c.partnerSupport == null ? '—' : c.partnerSupport ? '✓' : '✗'}</td>
+      <td>${(c.ohssFlags || []).length ? `<span class="chip chip-coral">${c.ohssFlags.length} flag${c.ohssFlags.length > 1 ? 's' : ''}</span>` : '—'}</td>
+    </tr>
+  `).join('') || '<tr><td colspan="7" style="text-align:center; padding:40px; color:#6b7a6b;">Your first check-in will appear here.</td></tr>';
+</script>
+</body>
+</html>

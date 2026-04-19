@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Start your free week — Fawn</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Inter:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = { theme: { extend: {
+    colors: { ivory:'#fbf7f2', cream:'#f4ede2', forest:'#1f3b2e', forest2:'#2d4f3e', sage:'#a8bfa5', sageDk:'#7d9a7a', coral:'#d89a8a', blush:'#e8c9bf', muted:'#6b7a6b' },
+    fontFamily: { serif:['Fraunces','serif'], sans:['Inter','sans-serif'], mono:['IBM Plex Mono','monospace'] },
+  } } };
+</script>
+<style>
+  html, body { margin:0; padding:0; background:#fbf7f2; color:#1f3b2e; font-family:'Inter', sans-serif; -webkit-font-smoothing:antialiased; }
+  .font-display { font-family:'Fraunces',serif; font-variation-settings:"opsz" 144,"SOFT" 50; letter-spacing:-0.02em; }
+  .font-display-tight { font-family:'Fraunces',serif; font-variation-settings:"opsz" 144,"SOFT" 30; letter-spacing:-0.035em; }
+  .label { font-family:'IBM Plex Mono',monospace; font-size:11px; text-transform:uppercase; letter-spacing:0.18em; }
+  .blobs { position:absolute; inset:0; overflow:hidden; pointer-events:none; filter:blur(60px); opacity:0.7; }
+  .blob { position:absolute; border-radius:50%; will-change:transform; }
+  .blob.sage  { background:radial-gradient(circle, #bcd0b5 0%, #a8bfa5 50%, rgba(168,191,165,0) 72%); }
+  .blob.coral { background:radial-gradient(circle, #eab3a2 0%, #d89a8a 55%, rgba(216,154,138,0) 72%); }
+  .blob.blush { background:radial-gradient(circle, #f2d9d0 0%, #e8c9bf 50%, rgba(232,201,191,0) 72%); }
+  @keyframes drift1 { 0%,100%{transform:translate(0,0) scale(1);} 50%{transform:translate(40px,-30px) scale(1.08);} }
+  @keyframes drift2 { 0%,100%{transform:translate(0,0) scale(1);} 50%{transform:translate(-50px,40px) scale(0.95);} }
+  .b1 { animation:drift1 22s ease-in-out infinite; }
+  .b2 { animation:drift2 26s ease-in-out infinite; }
+  .btn-primary { background:#1f3b2e; color:#fbf7f2; padding:14px 26px; border-radius:999px; font-weight:500; font-size:15px; display:inline-flex; align-items:center; justify-content:center; gap:10px; transition:transform 200ms ease, background 200ms ease; }
+  .btn-primary:hover { background:#2d4f3e; transform:translateY(-1px); }
+  .btn-ghost { border:1px solid rgba(31,59,46,0.2); color:#1f3b2e; padding:13px 24px; border-radius:999px; font-weight:500; font-size:15px; display:inline-flex; align-items:center; justify-content:center; gap:10px; transition:background 200ms ease; }
+  .btn-ghost:hover { background:rgba(31,59,46,0.06); }
+  .card-solid { background:#fefbf6; border:1px solid rgba(31,59,46,0.08); border-radius:22px; }
+  .field-label { display:block; font-family:'IBM Plex Mono',monospace; font-size:11px; text-transform:uppercase; letter-spacing:0.14em; color:#6b7a6b; margin-bottom:8px; }
+  .field { width:100%; padding:14px 16px; border:1px solid rgba(31,59,46,0.15); border-radius:14px; font-family:inherit; font-size:15px; background:#fefbf6; color:#1f3b2e; transition:border-color 200ms; }
+  .field:focus { outline:none; border-color:#1f3b2e; box-shadow:0 0 0 4px rgba(31,59,46,0.08); }
+  select.field { appearance:none; background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1l5 5 5-5' stroke='%231f3b2e' stroke-width='1.5' fill='none' stroke-linecap='round'/></svg>"); background-repeat:no-repeat; background-position:right 16px center; padding-right:40px; }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(12px);} to{opacity:1;transform:translateY(0);} }
+  .fade-up { animation:fadeUp 700ms ease both; }
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<header class="relative z-10 px-6 md:px-10 lg:px-14 pt-6">
+  <nav class="flex items-center justify-between max-w-[1180px] mx-auto">
+    <a href="index.html" class="flex items-center gap-2">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M12 2 C 7 7, 7 14, 12 22 C 17 14, 17 7, 12 2 Z" fill="#1f3b2e"/>
+        <circle cx="12" cy="14" r="2" fill="#fbf7f2"/>
+      </svg>
+      <span class="font-display text-xl font-medium text-forest">Fawn</span>
+    </a>
+    <a href="index.html" class="text-sm text-forest/70 hover:opacity-60 transition-opacity">← Back</a>
+  </nav>
+</header>
+
+<section class="relative overflow-hidden">
+  <div class="blobs" aria-hidden="true">
+    <div class="blob sage b1"  style="width:440px;height:440px;top:-120px;right:-80px;"></div>
+    <div class="blob blush b2" style="width:380px;height:380px;bottom:-140px;left:-60px;"></div>
+  </div>
+
+  <div class="relative max-w-[680px] mx-auto px-6 md:px-10 py-16 md:py-24">
+    <div class="fade-up text-center mb-10">
+      <div class="label text-muted mb-4">Welcome</div>
+      <h1 class="font-display-tight text-[40px] md:text-5xl text-forest leading-[1.05] mb-4">
+        Let's get you <em style="font-style:italic;">started.</em>
+      </h1>
+      <p class="text-forest/75 text-base md:text-lg max-w-md mx-auto">
+        Takes about a minute. Your first week is free.
+      </p>
+    </div>
+
+    <div class="card-solid p-7 md:p-10 fade-up">
+      <form id="signup-form">
+
+        <div class="label text-muted mb-6">— About you</div>
+        <div class="grid md:grid-cols-2 gap-5 mb-6">
+          <div>
+            <label class="field-label">Your first name</label>
+            <input type="text" name="primaryName" class="field" required>
+          </div>
+          <div>
+            <label class="field-label">Your age</label>
+            <input type="number" name="age" class="field" min="22" max="55" required>
+          </div>
+        </div>
+
+        <div class="mb-6">
+          <label class="field-label">Email</label>
+          <input type="email" name="primaryEmail" class="field" required placeholder="For monthly reports and receipts">
+        </div>
+
+        <div class="mb-8">
+          <label class="field-label">Mobile phone (for daily check-ins)</label>
+          <input type="tel" name="primaryPhone" class="field" required placeholder="(555) 555-1234">
+          <p class="text-xs text-muted mt-2">One gentle text a day. Reply STOP to pause anytime.</p>
+        </div>
+
+        <div class="label text-muted mb-6">— Your partner (optional)</div>
+        <p class="text-sm text-forest/70 mb-4" style="margin-top:-12px;">Partner Mode is included in Couple + Full Journey. Leave blank if you're solo.</p>
+
+        <div class="grid md:grid-cols-2 gap-5 mb-6">
+          <div>
+            <label class="field-label">Partner's first name</label>
+            <input type="text" name="partnerName" class="field">
+          </div>
+          <div>
+            <label class="field-label">Partner's age</label>
+            <input type="number" name="partnerAge" class="field" min="22" max="65">
+          </div>
+        </div>
+
+        <div class="mb-8">
+          <label class="field-label">Partner's email</label>
+          <input type="email" name="partnerEmail" class="field" placeholder="They'll get the weekly digest">
+        </div>
+
+        <div class="label text-muted mb-6">— Where you are right now</div>
+        <div class="mb-6">
+          <label class="field-label">Current stage</label>
+          <select name="stage" class="field" required>
+            <option value="">Select...</option>
+            <option value="planning">Planning / pre-cycle</option>
+            <option value="stimulation">Active cycle — stimulation</option>
+            <option value="retrieval">Active cycle — retrieval coming up</option>
+            <option value="transfer">Active cycle — transfer phase</option>
+            <option value="tww">Two-week wait</option>
+            <option value="pregnant">Confirmed pregnancy</option>
+            <option value="break">Between cycles / on a break</option>
+          </select>
+        </div>
+
+        <div class="mb-6">
+          <label class="field-label">Diagnosis (optional)</label>
+          <input type="text" name="diagnosis" class="field" placeholder="e.g. Unexplained, PCOS, DOR — or leave blank">
+        </div>
+
+        <div class="mb-8">
+          <label class="field-label">Plan</label>
+          <select name="plan" class="field" required>
+            <option value="solo">Solo — $19/mo</option>
+            <option value="couple" selected>Couple — $29/mo (most chosen)</option>
+            <option value="full">Full Journey — $49/mo</option>
+            <option value="couple-annual">Couple Annual — $290/yr (save $58)</option>
+          </select>
+        </div>
+
+        <div class="mb-6 p-4 rounded-2xl" style="background:rgba(168,191,165,0.12);">
+          <label class="flex items-start gap-3 text-sm text-forest/85 cursor-pointer">
+            <input type="checkbox" required style="margin-top:3px;accent-color:#1f3b2e;">
+            <span>I understand Fawn is a wellness and tracking service, not medical care. I'll consult my RE for all medical decisions.</span>
+          </label>
+        </div>
+
+        <button type="submit" class="btn-primary w-full text-base">
+          Start my free week
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+
+        <p class="text-xs text-muted text-center mt-4">
+          First 7 days free. After that, your chosen plan. Cancel in one text.
+        </p>
+      </form>
+    </div>
+
+    <div id="success" class="card-solid p-8 md:p-10 text-center fade-up" style="display:none;">
+      <div class="label text-sageDk mb-4">— You're in</div>
+      <h2 class="font-display text-3xl md:text-4xl text-forest leading-tight mb-4">
+        Welcome to <em style="font-style:italic;">Fawn.</em>
+      </h2>
+      <p class="text-forest/75 mb-8 max-w-md mx-auto">
+        Your first check-in text comes tomorrow morning. Until then, take a look around — we loaded a demo so you can see what's coming.
+      </p>
+      <div class="flex flex-wrap gap-3 justify-center">
+        <a href="today.html" class="btn-primary">Start today's check-in →</a>
+        <a href="dashboard.html" class="btn-ghost">See your dashboard</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="js/db.js"></script>
+<script src="js/content.js"></script>
+<script src="js/shared.js"></script>
+<script>
+  const planParam = new URLSearchParams(window.location.search).get('plan');
+  if (planParam) {
+    const sel = document.querySelector('select[name="plan"]');
+    if (sel) sel.value = planParam;
+  }
+
+  document.getElementById('signup-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const fd = new FormData(e.target);
+    DB.reset();
+    DB.addCouple({
+      primaryName: fd.get('primaryName'),
+      primaryEmail: fd.get('primaryEmail'),
+      primaryPhone: fd.get('primaryPhone'),
+      age: parseInt(fd.get('age')),
+      partnerName: fd.get('partnerName'),
+      partnerEmail: fd.get('partnerEmail'),
+      partnerAge: parseInt(fd.get('partnerAge')) || null,
+      partnerEnabled: !!fd.get('partnerName'),
+      stage: fd.get('stage'),
+      diagnosis: fd.get('diagnosis'),
+      plan: fd.get('plan'),
+    });
+    document.getElementById('signup-form').style.display = 'none';
+    document.getElementById('success').style.display = 'block';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+</script>
+</body>
+</html>

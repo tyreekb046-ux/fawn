@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Today's Check-in — Fawn</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Inter:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = { theme: { extend: {
+    colors: { ivory:'#fbf7f2', cream:'#f4ede2', forest:'#1f3b2e', forest2:'#2d4f3e', sage:'#a8bfa5', sageDk:'#7d9a7a', coral:'#d89a8a', blush:'#e8c9bf', muted:'#6b7a6b' },
+    fontFamily: { serif:['Fraunces','serif'], sans:['Inter','sans-serif'], mono:['IBM Plex Mono','monospace'] },
+  } } };
+</script>
+<style>
+  html, body { margin:0; padding:0; background:#fbf7f2; color:#1f3b2e; font-family:'Inter', sans-serif; -webkit-font-smoothing:antialiased; }
+  .font-display { font-family:'Fraunces',serif; font-variation-settings:"opsz" 144,"SOFT" 50; letter-spacing:-0.02em; }
+  .font-display-tight { font-family:'Fraunces',serif; font-variation-settings:"opsz" 144,"SOFT" 30; letter-spacing:-0.035em; }
+  .label { font-family:'IBM Plex Mono',monospace; font-size:11px; text-transform:uppercase; letter-spacing:0.18em; }
+  .blobs { position:absolute; inset:0; overflow:hidden; pointer-events:none; filter:blur(60px); opacity:0.85; }
+  .blob { position:absolute; border-radius:50%; will-change:transform; }
+  .blob.sage  { background:radial-gradient(circle, #bcd0b5 0%, #a8bfa5 50%, rgba(168,191,165,0) 72%); }
+  .blob.coral { background:radial-gradient(circle, #eab3a2 0%, #d89a8a 55%, rgba(216,154,138,0) 72%); }
+  @keyframes drift1 { 0%,100%{transform:translate(0,0);} 50%{transform:translate(40px,-30px);} }
+  .b1 { animation:drift1 22s ease-in-out infinite; }
+  .card-solid { background:#fefbf6; border:1px solid rgba(31,59,46,0.08); border-radius:20px; }
+  .btn-primary { background:#1f3b2e; color:#fbf7f2; padding:14px 26px; border-radius:999px; font-weight:500; font-size:15px; display:inline-flex; align-items:center; justify-content:center; gap:10px; transition:transform 200ms ease, background 200ms ease; }
+  .btn-primary:hover { background:#2d4f3e; transform:translateY(-1px); }
+
+  .checkin-head {
+    background:linear-gradient(160deg,#1f3b2e 0%,#0f2419 100%);
+    color:#fbf7f2;
+    padding:56px 24px 96px;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+  }
+  .checkin-head::before { content:''; position:absolute; top:-100px; left:50%; transform:translateX(-50%); width:500px; height:500px; background:radial-gradient(circle, rgba(216,154,138,0.28) 0%, transparent 60%); }
+  .checkin-head::after { content:''; position:absolute; bottom:-1px; left:0; right:0; height:32px; background:#fbf7f2; border-top-left-radius:36px; border-top-right-radius:36px; }
+  .checkin-head h1 { font-family:'Fraunces',serif; font-size:36px; font-weight:500; margin-bottom:8px; position:relative; z-index:1; letter-spacing:-0.01em; }
+  .checkin-head .greeting { color:#a8bfa5; font-size:11px; letter-spacing:0.18em; text-transform:uppercase; font-weight:600; margin-bottom:12px; font-family:'IBM Plex Mono',monospace; position:relative; z-index:1; }
+  .checkin-head p { color:rgba(251,247,242,0.75); font-size:15px; position:relative; z-index:1; margin:0; }
+
+  .q-card { background:#fefbf6; border:1px solid rgba(31,59,46,0.08); border-radius:18px; padding:22px 24px; margin-bottom:14px; }
+  .q-title { display:flex; align-items:center; gap:12px; font-weight:600; font-size:16px; color:#1f3b2e; margin-bottom:4px; }
+  .q-icon { width:34px; height:34px; border-radius:10px; background:rgba(216,154,138,0.18); color:#d89a8a; display:inline-flex; align-items:center; justify-content:center; font-size:16px; }
+
+  .scale { display:flex; gap:6px; margin:14px 0 6px; }
+  .scale-btn { flex:1; padding:16px 4px; border:1.5px solid rgba(31,59,46,0.15); background:#fbf7f2; border-radius:12px; font-size:16px; font-weight:600; cursor:pointer; transition:all 200ms; color:#1f3b2e; font-family:inherit; }
+  .scale-btn:hover { border-color:#1f3b2e; background:rgba(168,191,165,0.15); }
+  .scale-btn.selected { background:#1f3b2e; color:#fbf7f2; border-color:#1f3b2e; box-shadow:0 4px 12px rgba(31,59,46,0.2); }
+  .scale-labels { display:flex; justify-content:space-between; margin-top:6px; font-size:11px; color:#6b7a6b; font-family:'IBM Plex Mono',monospace; letter-spacing:0.1em; }
+
+  .opt-row { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
+  .opt-btn { padding:10px 16px; border:1.5px solid rgba(31,59,46,0.15); background:#fbf7f2; border-radius:14px; font-size:14px; font-weight:500; cursor:pointer; transition:all 200ms; color:#1f3b2e; font-family:inherit; }
+  .opt-btn:hover { border-color:#1f3b2e; background:rgba(168,191,165,0.15); }
+  .opt-btn.selected { background:#1f3b2e; color:#fbf7f2; border-color:#1f3b2e; }
+
+  .med-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:8px; margin-top:10px; }
+  .med-btn { padding:11px 14px; border:1.5px solid rgba(31,59,46,0.15); background:#fbf7f2; border-radius:12px; font-size:14px; font-weight:500; cursor:pointer; transition:all 200ms; color:#1f3b2e; font-family:inherit; text-align:left; display:flex; align-items:center; gap:10px; }
+  .med-btn:hover { border-color:#1f3b2e; }
+  .med-btn::before { content:''; width:18px; height:18px; border:2px solid rgba(31,59,46,0.25); border-radius:5px; flex-shrink:0; transition:all 200ms; }
+  .med-btn.selected { background:rgba(168,191,165,0.18); border-color:#1f3b2e; }
+  .med-btn.selected::before { background:#1f3b2e; border-color:#1f3b2e; content:'✓'; color:#fbf7f2; text-align:center; line-height:14px; font-weight:700; font-size:12px; }
+
+  textarea.field { width:100%; padding:14px 16px; border:1.5px solid rgba(31,59,46,0.15); border-radius:14px; font-family:inherit; font-size:15px; background:#fefbf6; color:#1f3b2e; min-height:100px; resize:vertical; transition:border-color 200ms; }
+  textarea.field:focus { outline:none; border-color:#1f3b2e; }
+  input[type="number"].field { width:140px; padding:12px 14px; border:1.5px solid rgba(31,59,46,0.15); border-radius:12px; font-family:inherit; font-size:15px; background:#fefbf6; color:#1f3b2e; }
+  input:focus { outline:none; border-color:#1f3b2e; }
+
+  .alert { padding:16px 20px; border-radius:14px; margin-bottom:16px; font-size:14px; line-height:1.5; }
+  .alert-success { background:rgba(168,191,165,0.2); color:#1f3b2e; border:1px solid rgba(125,154,122,0.3); }
+</style>
+</head>
+<body>
+
+<div class="checkin-head">
+  <div class="greeting" id="greeting">Good morning</div>
+  <h1 id="greet-name">Let's check in.</h1>
+  <p>This takes about a minute. Honest answers only.</p>
+</div>
+
+<div class="max-w-[680px] mx-auto px-6 md:px-10" style="padding-top:32px; padding-bottom:64px;">
+
+  <div id="already-checked" style="display:none;">
+    <div class="alert alert-success">
+      <strong>You're done for today.</strong> Thanks for checking in. See you tomorrow.
+    </div>
+    <div class="card-solid p-6 mb-4">
+      <div class="label text-muted mb-3">— Today's entry</div>
+      <div id="today-summary" class="text-sm text-forest/85 space-y-1.5"></div>
+    </div>
+    <div class="flex justify-center">
+      <a href="dashboard.html" class="btn-primary">See this cycle's trends →</a>
+    </div>
+  </div>
+
+  <form id="checkin-form">
+
+    <div class="q-card">
+      <div class="q-title"><span class="q-icon">◎</span>Cycle day</div>
+      <p class="text-sm text-muted mb-2" style="margin-top:-4px;">If you're not in an active cycle, leave at 0.</p>
+      <input type="number" id="cycleDay" class="field" min="0" max="40" value="0">
+    </div>
+
+    <div class="q-card">
+      <div class="q-title"><span class="q-icon">℞</span>Medications today</div>
+      <p class="text-sm text-muted mb-2" style="margin-top:-4px;">Tap all that apply.</p>
+      <div class="med-grid" id="meds">
+        <button type="button" class="med-btn" data-med="Gonal-F">Gonal-F</button>
+        <button type="button" class="med-btn" data-med="Menopur">Menopur</button>
+        <button type="button" class="med-btn" data-med="Follistim">Follistim</button>
+        <button type="button" class="med-btn" data-med="Cetrotide">Cetrotide</button>
+        <button type="button" class="med-btn" data-med="Ganirelix">Ganirelix</button>
+        <button type="button" class="med-btn" data-med="Lupron">Lupron</button>
+        <button type="button" class="med-btn" data-med="Trigger (Ovidrel)">Trigger (Ovidrel)</button>
+        <button type="button" class="med-btn" data-med="Progesterone">Progesterone</button>
+        <button type="button" class="med-btn" data-med="Estrogen">Estrogen</button>
+        <button type="button" class="med-btn" data-med="Baby aspirin">Baby aspirin</button>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-title"><span class="q-icon">◯</span>Injection site used</div>
+      <p class="text-sm text-muted mb-2" style="margin-top:-4px;">Helps you rotate.</p>
+      <div class="opt-row" id="site-options">
+        <button type="button" class="opt-btn" data-val="Left abdomen">Left abdomen</button>
+        <button type="button" class="opt-btn" data-val="Right abdomen">Right abdomen</button>
+        <button type="button" class="opt-btn" data-val="Left thigh">Left thigh</button>
+        <button type="button" class="opt-btn" data-val="Right thigh">Right thigh</button>
+        <button type="button" class="opt-btn" data-val="None today">None today</button>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-title"><span class="q-icon">◐</span>Bloating today</div>
+      <p class="text-sm text-muted mb-2" style="margin-top:-4px;">0 = none · 10 = severe, pants don't fit</p>
+      <div class="scale" id="bloating-scale"></div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-title"><span class="q-icon">♡</span>Your mood today</div>
+      <div class="scale" id="mood-scale"></div>
+      <div class="scale-labels"><span>Low</span><span>Steady</span></div>
+    </div>
+
+    <div class="q-card" id="partner-card">
+      <div class="q-title"><span class="q-icon">♥</span>Partner check-in</div>
+      <p class="text-sm text-muted mb-3" style="margin-top:-4px;">How's he doing today, and did he show up?</p>
+      <div class="label text-muted mt-2 mb-1">His mood (1–10)</div>
+      <div class="scale" id="partner-mood-scale"></div>
+      <div class="label text-muted mt-4 mb-1">Did he do something supportive today?</div>
+      <div class="opt-row" id="support-options">
+        <button type="button" class="opt-btn" data-val="yes">Yes</button>
+        <button type="button" class="opt-btn" data-val="no">Not today</button>
+      </div>
+    </div>
+
+    <div class="q-card" style="border-color:rgba(216,154,138,0.35); background:rgba(216,154,138,0.06);">
+      <div class="q-title"><span class="q-icon">⚠</span>OHSS warning signs</div>
+      <p class="text-sm text-muted mb-2" style="margin-top:-4px;">Check any that apply. <strong>Serious symptoms = call your clinic today.</strong></p>
+      <div class="opt-row" id="ohss-options">
+        <button type="button" class="opt-btn" data-val="Severe abdominal pain">Severe abdominal pain</button>
+        <button type="button" class="opt-btn" data-val="Rapid weight gain">Rapid weight gain</button>
+        <button type="button" class="opt-btn" data-val="Shortness of breath">Shortness of breath</button>
+        <button type="button" class="opt-btn" data-val="Severe nausea">Severe nausea</button>
+        <button type="button" class="opt-btn" data-val="Swollen hands or feet">Swollen hands or feet</button>
+        <button type="button" class="opt-btn" data-val="Decreased urination">Decreased urination</button>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-title"><span class="q-icon">✍</span>Anything you want to note?</div>
+      <textarea id="notes" class="field" placeholder="A question for your RE, a feeling, a thing that worked."></textarea>
+      <p class="text-xs text-muted mt-2">⚠ Emergencies: call 911.</p>
+    </div>
+
+    <button type="submit" class="btn-primary w-full text-base" style="margin-top:12px;">Save today</button>
+  </form>
+</div>
+
+<script src="js/db.js"></script>
+<script src="js/content.js"></script>
+<script src="js/shared.js"></script>
+<script>
+  const isDemo = new URLSearchParams(window.location.search).get('demo') === '1';
+  if (DB.getCouples().length === 0) {
+    if (isDemo) DB.seedDemoData();
+    else window.location.href = 'signup.html';
+  }
+
+  const couple = DB.getCurrentCouple();
+  const hr = new Date().getHours();
+  const g = hr < 12 ? 'Good morning' : hr < 17 ? 'Good afternoon' : 'Good evening';
+  document.getElementById('greeting').textContent = g + (couple ? ', ' + couple.primaryName : '');
+
+  if (couple && !couple.partnerEnabled) {
+    document.getElementById('partner-card').style.display = 'none';
+  }
+
+  if (couple) {
+    const today = DB.todayCheckin(couple.id);
+    if (today) {
+      document.getElementById('already-checked').style.display = 'block';
+      document.getElementById('checkin-form').style.display = 'none';
+      document.getElementById('today-summary').innerHTML = `
+        <div><strong>Cycle day:</strong> ${today.cycleDay}</div>
+        <div><strong>Meds:</strong> ${today.meds?.join(', ') || 'None'}</div>
+        <div><strong>Bloating:</strong> ${today.bloating}/10</div>
+        <div><strong>Mood:</strong> ${today.mood}/10</div>
+        ${couple.partnerEnabled ? `<div><strong>Partner:</strong> ${today.partnerMood}/10 · Supportive: ${today.partnerSupport ? 'Yes' : 'Not today'}</div>` : ''}
+        ${today.ohssFlags?.length ? `<div style="color:#d89a8a;"><strong>OHSS flags:</strong> ${today.ohssFlags.join(', ')}</div>` : ''}
+        ${today.symptoms ? `<div style="font-style:italic;padding-top:6px;">${today.symptoms}</div>` : ''}
+      `;
+    }
+  }
+
+  function buildScale(id, startAt = 1) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    for (let i = startAt; i <= 10; i++) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'scale-btn';
+      b.textContent = i;
+      b.onclick = () => {
+        el.querySelectorAll('.scale-btn').forEach(x => x.classList.remove('selected'));
+        b.classList.add('selected');
+        el.dataset.value = i;
+      };
+      el.appendChild(b);
+    }
+  }
+  buildScale('bloating-scale', 0);
+  buildScale('mood-scale');
+  buildScale('partner-mood-scale');
+
+  const medsChosen = [];
+  document.querySelectorAll('#meds .med-btn').forEach(b => {
+    b.onclick = () => {
+      b.classList.toggle('selected');
+      const med = b.dataset.med;
+      const i = medsChosen.indexOf(med);
+      if (i >= 0) medsChosen.splice(i, 1); else medsChosen.push(med);
+    };
+  });
+
+  let injectionSite = '';
+  document.querySelectorAll('#site-options .opt-btn').forEach(b => {
+    b.onclick = () => {
+      document.querySelectorAll('#site-options .opt-btn').forEach(x => x.classList.remove('selected'));
+      b.classList.add('selected');
+      injectionSite = b.dataset.val;
+    };
+  });
+
+  let partnerSupport = null;
+  document.querySelectorAll('#support-options .opt-btn').forEach(b => {
+    b.onclick = () => {
+      document.querySelectorAll('#support-options .opt-btn').forEach(x => x.classList.remove('selected'));
+      b.classList.add('selected');
+      partnerSupport = b.dataset.val === 'yes';
+    };
+  });
+
+  const ohssFlags = [];
+  document.querySelectorAll('#ohss-options .opt-btn').forEach(b => {
+    b.onclick = () => {
+      b.classList.toggle('selected');
+      const val = b.dataset.val;
+      const i = ohssFlags.indexOf(val);
+      if (i >= 0) ohssFlags.splice(i, 1); else ohssFlags.push(val);
+    };
+  });
+
+  document.getElementById('checkin-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const cycleDay = parseInt(document.getElementById('cycleDay').value) || 0;
+    const bloating = parseInt(document.getElementById('bloating-scale').dataset.value || 0);
+    const mood = parseInt(document.getElementById('mood-scale').dataset.value || 0);
+    const partnerMood = parseInt(document.getElementById('partner-mood-scale').dataset.value || 0);
+
+    if (!mood) { alert('Please select your mood for today.'); return; }
+
+    DB.addCheckin({
+      coupleId: couple.id,
+      cycleDay, meds: medsChosen, injectionSite, bloating, mood,
+      partnerMood: couple.partnerEnabled ? partnerMood : null,
+      partnerSupport: couple.partnerEnabled ? partnerSupport : null,
+      ohssFlags,
+      symptoms: document.getElementById('notes').value,
+    });
+
+    window.location.href = 'dashboard.html?just=1';
+  });
+</script>
+</body>
+</html>
